@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect Lost & Found | College Item Recovery Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --light-gray: #f8f9fa;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a2530);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--secondary);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-content h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .stat-content p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Items Grid */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .item-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .item-card:hover .item-img img {
+            transform: scale(1.05);
+        }
+
+        .item-info {
+            padding: 1.5rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .item-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .item-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-lost {
+            background-color: #ffeaa7;
+            color: #e17055;
+        }
+
+        .status-found {
+            background-color: #a29bfe;
+            color: #6c5ce7;
+        }
+
+        .status-claimed {
+            background-color: #55efc4;
+            color: #00b894;
+        }
+
+        .item-details {
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            min-width: 100px;
+            color: var(--gray);
+        }
+
+        .item-location, .item-date, .item-category {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+            font-size: 1.3rem;
+        }
+
+        .filter-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .match-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--success);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .match-percentage {
+            background-color: var(--success);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .match-details p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Form Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .image-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: var(--secondary);
+        }
+
+        .image-upload i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            display: none;
+            max-width: 100%;
+            margin-top: 1rem;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                box-shadow: var(--shadow);
+                z-index: 999;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .user-actions {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            z-index: 3000;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.5s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-success {
+            background-color: var(--success);
+        }
+
+        .notification-error {
+            background-color: var(--accent);
+        }
+
+        .notification-info {
+            background-color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-search"></i>
+                <h1>Campus<span>Connect</span></h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#lost-items"><i class="fas fa-exclamation-circle"></i> Lost Items</a></li>
+                    <li><a href="#found-items"><i class="fas fa-check-circle"></i> Found Items</a></li>
+                    <li><a href="#smart-matches"><i class="fas fa-link"></i> Smart Matches</a></li>
+                    <li><a href="#reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-accent" id="reportLostBtn">
+                    <i class="fas fa-plus"></i> Report Lost
+                </button>
+                <button class="btn btn-success" id="reportFoundBtn">
+                    <i class="fas fa-hand-holding"></i> Report Found
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=3498db&color=fff&rounded=true&size=40" alt="User" style="border-radius: 50%;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Lost & Found Item Management System</h1>
+            <p>College campus platform to report, search, and reclaim lost items with our intelligent matching algorithm</p>
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" id="quickSearchBtn" style="margin-right: 1rem;">
+                    <i class="fas fa-search"></i> Quick Search
+                </button>
+                <button class="btn btn-success" id="viewMatchesBtn">
+                    <i class="fas fa-link"></i> View Smart Matches
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="lostCount">24</h3>
+                    <p>Items Lost</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="foundCount">18</h3>
+                    <p>Items Found</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="matchCount">12</h3>
+                    <p>Smart Matches</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="claimedCount">9</h3>
+                    <p>Successfully Claimed</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Left Column - Items List -->
+            <div class="left-column">
+                <div class="section-title">
+                    <h2>Recently Reported Items</h2>
+                    <div>
+                        <button class="btn btn-primary btn-small" id="filterLostBtn">
+                            <i class="fas fa-exclamation-circle"></i> Lost Only
+                        </button>
+                        <button class="btn btn-success btn-small" id="filterFoundBtn">
+                            <i class="fas fa-check-circle"></i> Found Only
+                        </button>
+                    </div>
+                </div>
+
+                <div class="items-grid" id="itemsGrid">
+                    <!-- Items will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="sidebar">
+                <!-- Smart Matches -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-link"></i> Smart Matches</h3>
+                    <div id="smartMatchesList">
+                        <!-- Smart matches will be dynamically inserted here -->
+                    </div>
+                    <button class="btn btn-primary" id="refreshMatchesBtn" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-sync-alt"></i> Refresh Matches
+                    </button>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-filter"></i> Quick Filters</h3>
+                    <div class="filter-group">
+                        <label for="categoryFilter"><i class="fas fa-tag"></i> Category</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="books">Books & Notes</option>
+                            <option value="id-cards">ID Cards</option>
+                            <option value="keys">Keys</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="locationFilter"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <select id="locationFilter">
+                            <option value="all">All Locations</option>
+                            <option value="library">Library</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="lab">Computer Lab</option>
+                            <option value="sports">Sports Complex</option>
+                            <option value="admin">Admin Block</option>
+                            <option value="hostel">Hostel</option>
+                            <option value="classroom">Classroom</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateFilter"><i class="fas fa-calendar"></i> Date</label>
+                        <select id="dateFilter">
+                            <option value="all">Any Date</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-pie"></i> Quick Stats</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Match Rate:</span>
+                        <span id="matchRate">65%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Avg. Claim Time:</span>
+                        <span id="avgClaimTime">2.3 days</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Top Category:</span>
+                        <span id="topCategory">Electronics</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Active Users:</span>
+                        <span id="activeUsers">142</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CampusConnect</h3>
+                    <p>A comprehensive lost and found management system for college campuses. Helping students reunite with their belongings through smart technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Report Lost Item</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Report Found Item</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Smart Matches</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> help@campusconnect.edu</li>
+                        <li><i class="fas fa-phone"></i> Campus Ext: 5555</li>
+                        <li><i class="fas fa-map-marker-alt"></i> CS-B 5th Sem, first floor, Engineering building</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM</li>
+                        <li><i class="fas fa-bars"></i> Managed by Krishna Kushwah 3rd year CSE</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Categories</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-mobile-alt"></i> Phones & Electronics</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Books & Notes</a></li>
+                        <li><a href="#"><i class="fas fa-id-card"></i> ID Cards</a></li>
+                        <li><a href="#"><i class="fas fa-key"></i> Keys</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 CampusConnect Lost & Found System. Developed by krishna kushwah, Developed for College Campus Management. | <i class="fas fa-shield-alt"></i> Privacy Protected</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Report Lost Item Modal -->
+    <div class="modal" id="lostItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-exclamation-circle"></i> Report Lost Item</h2>
+                <button class="close-modal" id="closeLostModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="lostItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lostItemName"><i class="fas fa-tag"></i> Item Name *</label>
+                            <input type="text" id="lostItemName" placeholder="e.g., iPhone 12, Calculus Textbook" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lostCategory"><i class="fas fa-tags"></i> Category *</label>
+                            <select id="lostCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="books">Books & Notes</option>
+                                <option value="id-cards">ID Cards</option>
+                                <option value="keys">Keys</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lostLocation"><i class="fas fa-map-marker-alt"></i> Last Seen Location *</label>
+                            <select id="lostLocation" required>
+                                <option value="">Select Location</option>
+                                <option value="library">Library</option>
+                                <option value="cafeteria">Cafeteria</option>
+                                <option value="lab">Computer Lab</option>
+                                <option value="sports">Sports Complex</option>
+                                <option value="admin">Admin Block</option>
+                                <option value="hostel">Hostel</option>
+                                <option value="classroom">Classroom</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="lostDate"><i class="fas fa-calendar"></i> Date Lost *</label>
+                            <input type="date" id="lostDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lostDescription"><i class="fas fa-align-left"></i> Detailed Description *</label>
+                        <textarea id="lostDescription" placeholder="Describe your item in detail. Include brand, color, size, unique features, contents, etc." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="lostContact"><i class="fas fa-phone"></i> Contact Information *</label>
+                        <input type="text" id="lostContact" placeholder="Phone number or email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> Upload Reference Image (Optional)</label>
+                        <div class="image-upload" id="lostImageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload an image of similar item or reference</p>
+                            <input type="file" id="lostImage" accept="image/*" style="display: none;">
+                            <img id="lostImagePreview" class="image-preview" alt="Image Preview">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lostIdentifying"><i class="fas fa-fingerprint"></i> Identifying Marks/Features</label>
+                        <input type="text" id="lostIdentifying" placeholder="Scratches, stickers, engravings, etc.">
+                    </div>
+                    <div style="text-align: right; margin-top: 2rem;">
+                        <button type="button" class="btn" id="cancelLostBtn" style="margin-right: 1rem;">Cancel</button>
+                        <button type="submit" class="btn btn-accent">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Found Item Modal -->
+    <div class="modal" id="foundItemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-hand-holding"></i> Report Found Item</h2>
+                <button class="close-modal" id="closeFoundModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="foundItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundItemName"><i class="fas fa-tag"></i> Item Name/Type *</label>
+                            <input type="text" id="foundItemName" placeholder="e.g., Wallet, Laptop, Keys" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundCategory"><i class="fas fa-tags"></i> Category *</label>
+                            <select id="foundCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="books">Books & Notes</option>
+                                <option value="id-cards">ID Cards</option>
+                                <option value="keys">Keys</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundLocation"><i class="fas fa-map-marker-alt"></i> Found Location *</label>
+                            <select id="foundLocation" required>
+                                <option value="">Select Location</option>
+                                <option value="library">Library</option>
+                                <option value="cafeteria">Cafeteria</option>
+                                <option value="lab">Computer Lab</option>
+                                <option value="sports">Sports Complex</option>
+                                <option value="admin">Admin Block</option>
+                                <option value="hostel">Hostel</option>
+                                <option value="classroom">Classroom</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundDate"><i class="fas fa-calendar"></i> Date Found *</label>
+                            <input type="date" id="foundDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="foundDescription"><i class="fas fa-align-left"></i> Detailed Description *</label>
+                        <textarea id="foundDescription" placeholder="Describe the found item in detail. Include brand, color, size, condition, contents, etc." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> Upload Image of Found Item *</label>
+                        <div class="image-upload" id="foundImageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload an image of the found item</p>
+                            <input type="file" id="foundImage" accept="image/*" style="display: none;" required>
+                            <img id="foundImagePreview" class="image-preview" alt="Image Preview">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundContact"><i class="fas fa-phone"></i> Your Contact Information *</label>
+                            <input type="text" id="foundContact" placeholder="Phone number or email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundStorage"><i class="fas fa-box"></i> Current Storage Location</label>
+                            <select id="foundStorage">
+                                <option value="security">Campus Security</option>
+                                <option value="admin">Admin Office</option>
+                                <option value="library">Library Desk</option>
+                                <option value="with-me">With Me</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 2rem;">
+                        <button type="button" class="btn" id="cancelFoundBtn" style="margin-right: 1rem;">Cancel</button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane"></i> Submit Found Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Notification message here</span>
+    </div>
+
+    <script>
+        // Sample data for lost and found items
+        const items = [
+            {
+                id: 1,
+                type: 'lost',
+                name: 'iPhone 14 Pro',
+                category: 'electronics',
+                description: 'Space gray iPhone 14 Pro with a black case. Lost during lunch at cafeteria. Has a small scratch on the back.',
+                location: 'cafeteria',
+                date: '2025-12-15',
+                contact: 'john.doe@campus.edu',
+                image: 'ios 14.jpg',
+                identifying: 'Scratch on back, black Otterbox case',
+                status: 'active',
+                reportedBy: 'John Doe',
+                reportedDate: '2025-12-15'
+            },
+            {
+                id: 2,
+                type: 'found',
+                name: 'Calculus Textbook',
+                category: 'books',
+                description: 'Found in library study area. Calculus: Early Transcendentals 8th Edition by James Stewart. Has notes in margins.',
+                location: 'library',
+                date: '2025-10-14',
+                contact: 'security@campus.edu',
+                image: 'booksss.jpg',
+                identifying: 'Name written inside cover: "Sarah Johnson"',
+                status: 'active',
+                reportedBy: 'Campus Security',
+                reportedDate: '2025-10-14'
+            },
+            {
+                id: 3,
+                type: 'lost',
+                name: 'Student ID Card',
+                category: 'id-cards',
+                description: 'Lost my student ID card. Name: Alex Chen, ID: STU2023456. Please return if found.',
+                location: 'sports',
+                date: '2025-11-13',
+                contact: 'alex.chen@campus.edu',
+                image: 'idcardd.jpg',
+                identifying: 'ID# STU2023456, blue lanyard',
+                status: 'active',
+                reportedBy: 'Alex Chen',
+                reportedDate: '2025-11-13'
+            },
+            {
+                id: 4,
+                type: 'found',
+                name: 'Wireless Earbuds',
+                category: 'electronics',
+                description: 'Found white wireless earbuds in charging case at computer lab. Brand appears to be Apple AirPods.',
+                location: 'lab',
+                date: '2025-11-30',
+                contact: 'lab.assistant@campus.edu',
+                image: 'airpods.jpg',
+                identifying: 'Small sticker with "M" on case',
+                status: 'active',
+                reportedBy: 'Lab Assistant',
+                reportedDate: '2025-11-30'
+            },
+            {
+                id: 5,
+                type: 'lost',
+                name: 'Blue Water Bottle',
+                category: 'accessories',
+                description: 'Lost my Hydro Flask blue water bottle. 32oz size with a black cap. Has several stickers on it.',
+                location: 'classroom',
+                date: '2024-1-11',
+                contact: 'emma.w@campus.edu',
+                image: 'botee.jpg',
+                identifying: 'Stickers: NASA, "Save the Oceans", campus logo',
+                status: 'active',
+                reportedBy: 'Emma Wilson',
+                reportedDate: '2024-1-11'
+            },
+            {
+                id: 6,
+                type: 'found',
+                name: 'Keys with Keychain',
+                category: 'keys',
+                description: 'Found set of keys on bench near admin building. Includes 3 house keys, car key, and a USB drive.',
+                location: 'admin',
+                date: '2025-12-1',
+                contact: 'admin.office@campus.edu',
+                image: 'keychainnn.jpg',
+                identifying: 'Marvel keychain with Captain America',
+                status: 'active',
+                reportedBy: 'Admin Staff',
+                reportedDate: '2025-12-1'
+            },
+            {
+                id: 7,
+                type: 'lost',
+                name: 'Laptop Charger',
+                category: 'electronics',
+                description: 'Lost my Dell laptop charger. Black, 65W, with a blue tip. Lost in library study room 3.',
+                location: 'library',
+                date: '2025-11-09',
+                contact: 'mike.r@campus.edu',
+                image: 'chargeerr.jpg',
+                identifying: 'Small tear in cable near connector',
+                status: 'active',
+                reportedBy: 'Mike Roberts',
+                reportedDate: '2025-11-09'
+            },
+            {
+                id: 8,
+                type: 'found',
+                name: 'Wallet',
+                category: 'accessories',
+                description: 'Found black leather wallet in cafeteria. Contains credit cards, some cash, and a gym membership card.',
+                location: 'cafeteria',
+                date: '2024-11-08',
+                contact: 'cafeteria.staff@campus.edu',
+                image: 'wakl.jpg',
+                identifying: 'Initials "R.K." embossed in gold',
+                status: 'claimed',
+                reportedBy: 'Cafeteria Staff',
+                reportedDate: '2024-11-08'
+            }
+        ];
+
+        // Smart matches data
+        const smartMatches = [
+            {
+                id: 1,
+                lostItemId: 1,
+                foundItemId: 4,
+                matchPercentage: 85,
+                reason: 'Both electronics, similar location and time frame'
+            },
+            {
+                id: 2,
+                lostItemId: 3,
+                foundItemId: 8,
+                matchPercentage: 72,
+                reason: 'Both contain personal identification items'
+            },
+            {
+                id: 3,
+                lostItemId: 5,
+                foundItemId: 6,
+                matchPercentage: 65,
+                reason: 'Similar locations and timeframe'
+            }
+        ];
+
+        // DOM elements
+        const itemsGrid = document.getElementById('itemsGrid');
+        const lostItemModal = document.getElementById('lostItemModal');
+        const foundItemModal = document.getElementById('foundItemModal');
+        const reportLostBtn = document.getElementById('reportLostBtn');
+        const reportFoundBtn = document.getElementById('reportFoundBtn');
+        const closeLostModal = document.getElementById('closeLostModal');
+        const closeFoundModal = document.getElementById('closeFoundModal');
+        const cancelLostBtn = document.getElementById('cancelLostBtn');
+        const cancelFoundBtn = document.getElementById('cancelFoundBtn');
+        const lostItemForm = document.getElementById('lostItemForm');
+        const foundItemForm = document.getElementById('foundItemForm');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const lostImageUpload = document.getElementById('lostImageUpload');
+        const lostImage = document.getElementById('lostImage');
+        const lostImagePreview = document.getElementById('lostImagePreview');
+        const foundImageUpload = document.getElementById('foundImageUpload');
+        const foundImage = document.getElementById('foundImage');
+        const foundImagePreview = document.getElementById('foundImagePreview');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const locationFilter = document.getElementById('locationFilter');
+        const dateFilter = document.getElementById('dateFilter');
+        const filterLostBtn = document.getElementById('filterLostBtn');
+        const filterFoundBtn = document.getElementById('filterFoundBtn');
+        const smartMatchesList = document.getElementById('smartMatchesList');
+        const refreshMatchesBtn = document.getElementById('refreshMatchesBtn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        // Stats elements
+        const lostCount = document.getElementById('lostCount');
+        const foundCount = document.getElementById('foundCount');
+        const matchCount = document.getElementById('matchCount');
+        const claimedCount = document.getElementById('claimedCount');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default for date inputs
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('lostDate').value = today;
+            document.getElementById('foundDate').value = today;
+            
+            // Render initial items
+            renderItems(items);
+            updateStats();
+            renderSmartMatches();
+            setupEventListeners();
+        });
+
+        // Render items to the grid
+        function renderItems(itemsToRender) {
+            itemsGrid.innerHTML = '';
+            
+            if (itemsToRender.length === 0) {
+                itemsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background-color: white; border-radius: 8px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">No Items Found</h3>
+                        <p style="color: var(--gray);">Try changing your filters or report a new item.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            itemsToRender.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                itemCard.setAttribute('data-id', item.id);
+                itemCard.setAttribute('data-type', item.type);
+                itemCard.setAttribute('data-category', item.category);
+                itemCard.setAttribute('data-location', item.location);
+                itemCard.setAttribute('data-date', item.date);
+                
+                // Format date for display
+                const dateObj = new Date(item.date);
+                const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                
+                // Get status display
+                let statusText = item.type === 'lost' ? 'Lost' : 'Found';
+                let statusClass = item.type === 'lost' ? 'status-lost' : 'status-found';
+                if (item.status === 'claimed') {
+                    statusText = 'Claimed';
+                    statusClass = 'status-claimed';
+                }
+                
+                // Get category display name
+                const categoryNames = {
+                    'electronics': 'Electronics',
+                    'books': 'Books & Notes',
+                    'id-cards': 'ID Cards',
+                    'keys': 'Keys',
+                    'clothing': 'Clothing',
+                    'accessories': 'Accessories',
+                    'other': 'Other'
+                };
+                
+                // Get location display name
+                const locationNames = {
+                    'library': 'Library',
+                    'cafeteria': 'Cafeteria',
+                    'lab': 'Computer Lab',
+                    'sports': 'Sports Complex',
+                    'admin': 'Admin Block',
+                    'hostel': 'Hostel',
+                    'classroom': 'Classroom',
+                    'other': 'Other'
+                };
+                
+                itemCard.innerHTML = `
+                    <div class="item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-info">
+                        <div class="item-header">
+                            <h3 class="item-title">${item.name}</h3>
+                            <span class="item-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">
+                                <i class="fas fa-tag"></i>
+                                <span>${categoryNames[item.category] || item.category}</span>
+                            </div>
+                            <div class="item-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${locationNames[item.location] || item.location}</span>
+                            </div>
+                            <div class="item-date">
+                                <i class="fas fa-calendar"></i>
+                                <span>${formattedDate}</span>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 1rem; font-size: 0.95rem; color: #555;">${item.description.substring(0, 100)}${item.description.length > 100 ? '...' : ''}</p>
+                        <div class="item-actions">
+                            <button class="btn btn-primary btn-small view-details-btn" data-id="${item.id}">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                            ${item.type === 'lost' ? 
+                                `<button class="btn btn-success btn-small claim-btn" data-id="${item.id}">
+                                    <i class="fas fa-hand-holding"></i> I Found This
+                                </button>` : 
+                                `<button class="btn btn-accent btn-small claim-btn" data-id="${item.id}">
+                                    <i class="fas fa-check"></i> Claim Item
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                
+                itemsGrid.appendChild(itemCard);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.view-details-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    showItemDetails(itemId);
+                });
+            });
+            
+            document.querySelectorAll('.claim-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    initiateClaim(itemId);
+                });
+            });
+        }
+
+        // Show item details in a modal
+        function showItemDetails(itemId) {
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+            
+            // Format date for display
+            const dateObj = new Date(item.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                weekday: 'long',
+                month: 'long', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            
+            // Get category and location display names
+            const categoryNames = {
+                'electronics': 'Electronics',
+                'books': 'Books & Notes',
+                'id-cards': 'ID Cards',
+                'keys': 'Keys',
+                'clothing': 'Clothing',
+                'accessories': 'Accessories',
+                'other': 'Other'
+            };
+            
+            const locationNames = {
+                'library': 'Library',
+                'cafeteria': 'Cafeteria',
+                'lab': 'Computer Lab',
+                'sports': 'Sports Complex',
+                'admin': 'Admin Block',
+                'hostel': 'Hostel',
+                'classroom': 'Classroom',
+                'other': 'Other'
+            };
+            
+            // Create modal content
+            const modalContent = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title">${item.name} - ${item.type === 'lost' ? 'Lost Item' : 'Found Item'}</h2>
+                        <button class="close-modal" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div>
+                                <img src="${item.image}" alt="${item.name}" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary); margin-bottom: 1rem;">Item Details</h3>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Status:</span>
+                                        <span>${item.type === 'lost' ? 'Lost' : 'Found'}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Category:</span>
+                                        <span>${categoryNames[item.category] || item.category}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Location:</span>
+                                        <span>${locationNames[item.location] || item.location}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Date:</span>
+                                        <span>${formattedDate}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Reported By:</span>
+                                        <span>${item.reportedBy}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--primary); margin-bottom: 1rem;">Description</h3>
+                                <p>${item.description}</p>
+                            </div>
+                            ${item.identifying ? `
+                            <div>
+                                <h3 style="color: var(--primary); margin-bottom: 1rem;">Identifying Features</h3>
+                                <p>${item.identifying}</p>
+                            </div>
+                            ` : ''}
+                            <div>
+                                <h3 style="color: var(--primary); margin-bottom: 1rem;">Contact Information</h3>
+                                <p><i class="fas fa-envelope"></i> ${item.contact}</p>
+                            </div>
+                            <div style="text-align: center; margin-top: 1.5rem;">
+                                ${item.type === 'lost' ? 
+                                    `<button class="btn btn-success" onclick="initiateClaim(${item.id})">
+                                        <i class="fas fa-hand-holding"></i> I Found This Item
+                                    </button>` : 
+                                    `<button class="btn btn-accent" onclick="initiateClaim(${item.id})">
+                                        <i class="fas fa-check"></i> This Is My Item
+                                    </button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Create and show modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = modalContent;
+            document.body.appendChild(modal);
+            
+            // Add close functionality
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal || e.target.classList.contains('close-modal')) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        // Function to close modal (called from inline onclick)
+        window.closeModal = function() {
+            const modal = document.querySelector('.modal');
+            if (modal && modal.parentNode) {
+                modal.parentNode.removeChild(modal);
+            }
+        };
+
+        // Initiate claim process
+        function initiateClaim(itemId) {
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+            
+            showNotification(`Claim process initiated for "${item.name}". Our team will contact you shortly.`, 'success');
+            
+            // In a real app, this would open a claim form or contact form
+            setTimeout(() => {
+                const claimModalContent = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Claim Item: ${item.name}</h2>
+                            <button class="close-modal" onclick="closeModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p>To claim this item, please provide the following information:</p>
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label for="claimName">Your Full Name</label>
+                                <input type="text" id="claimName" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="claimContact">Contact Information</label>
+                                <input type="text" id="claimContact" placeholder="Phone or email">
+                            </div>
+                            <div class="form-group">
+                                <label for="claimProof">Proof of Ownership</label>
+                                <textarea id="claimProof" placeholder="Describe how you can prove this item belongs to you (e.g., serial number, identifying marks, purchase receipt details)"></textarea>
+                            </div>
+                            <div style="text-align: right; margin-top: 2rem;">
+                                <button class="btn" onclick="closeModal()" style="margin-right: 1rem;">Cancel</button>
+                                <button class="btn btn-success" onclick="submitClaim(${itemId})">
+                                    <i class="fas fa-paper-plane"></i> Submit Claim
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.style.display = 'block';
+                modal.innerHTML = claimModalContent;
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal || e.target.classList.contains('close-modal')) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            }, 500);
+        }
+
+        // Submit claim (demo function)
+        window.submitClaim = function(itemId) {
+            showNotification('Claim submitted successfully! Our team will verify and contact you within 24 hours.', 'success');
+            closeModal();
+            
+            // In a real app, this would send data to a server
+            console.log(`Claim submitted for item ${itemId}`);
+        };
+
+        // Update statistics
+        function updateStats() {
+            const lostItems = items.filter(item => item.type === 'lost' && item.status !== 'claimed');
+            const foundItems = items.filter(item => item.type === 'found' && item.status !== 'claimed');
+            const claimedItems = items.filter(item => item.status === 'claimed');
+            
+            lostCount.textContent = lostItems.length;
+            foundCount.textContent = foundItems.length;
+            matchCount.textContent = smartMatches.length;
+            claimedCount.textContent = claimedItems.length;
+        }
+
+        // Render smart matches
+        function renderSmartMatches() {
+            smartMatchesList.innerHTML = '';
+            
+            if (smartMatches.length === 0) {
+                smartMatchesList.innerHTML = `
+                    <div style="text-align: center; padding: 1.5rem; color: var(--gray);">
+                        <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                        <p>No smart matches found yet. Check back later!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            smartMatches.forEach(match => {
+                const lostItem = items.find(item => item.id === match.lostItemId);
+                const foundItem = items.find(item => item.id === match.foundItemId);
+                
+                if (!lostItem || !foundItem) return;
+                
+                const matchCard = document.createElement('div');
+                matchCard.className = 'match-card';
+                
+                matchCard.innerHTML = `
+                    <div class="match-header">
+                        <h4 style="color: var(--primary);">${lostItem.name} ↔ ${foundItem.name}</h4>
+                        <span class="match-percentage">${match.matchPercentage}% Match</span>
+                    </div>
+                    <div class="match-details">
+                        <p><i class="fas fa-info-circle"></i> ${match.reason}</p>
+                        <p><i class="fas fa-calendar"></i> Lost: ${new Date(lostItem.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Locations: ${lostItem.location} & ${foundItem.location}</p>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+                            <button class="btn btn-primary btn-small" onclick="showItemDetails(${lostItem.id})" style="flex: 1;">
+                                View Lost
+                            </button>
+                            <button class="btn btn-success btn-small" onclick="showItemDetails(${foundItem.id})" style="flex: 1;">
+                                View Found
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                smartMatchesList.appendChild(matchCard);
+            });
+        }
+
+        // Filter items based on selected filters
+        function filterItems() {
+            const selectedCategory = categoryFilter.value;
+            const selectedLocation = locationFilter.value;
+            const selectedDate = dateFilter.value;
+            
+            let filteredItems = items.filter(item => {
+                // Category filter
+                if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
+                
+                // Location filter
+                if (selectedLocation !== 'all' && item.location !== selectedLocation) return false;
+                
+                // Date filter
+                if (selectedDate !== 'all') {
+                    const itemDate = new Date(item.date);
+                    const today = new Date();
+                    
+                    if (selectedDate === 'today') {
+                        const isToday = itemDate.toDateString() === today.toDateString();
+                        if (!isToday) return false;
+                    } else if (selectedDate === 'week') {
+                        const oneWeekAgo = new Date();
+                        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+                        if (itemDate < oneWeekAgo) return false;
+                    } else if (selectedDate === 'month') {
+                        const oneMonthAgo = new Date();
+                        oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+                        if (itemDate < oneMonthAgo) return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            renderItems(filteredItems);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            notificationText.textContent = message;
+            notification.className = `notification notification-${type}`;
+            notification.classList.add('show');
+            
+            // Set icon based on type
+            const icon = notification.querySelector('i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else {
+                icon.className = 'fas fa-info-circle';
+            }
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Modal open/close
+            reportLostBtn.addEventListener('click', () => lostItemModal.style.display = 'block');
+            reportFoundBtn.addEventListener('click', () => foundItemModal.style.display = 'block');
+            closeLostModal.addEventListener('click', () => lostItemModal.style.display = 'none');
+            closeFoundModal.addEventListener('click', () => foundItemModal.style.display = 'none');
+            cancelLostBtn.addEventListener('click', () => lostItemModal.style.display = 'none');
+            cancelFoundBtn.addEventListener('click', () => foundItemModal.style.display = 'none');
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === lostItemModal) lostItemModal.style.display = 'none';
+                if (e.target === foundItemModal) foundItemModal.style.display = 'none';
+            });
+            
+            // Form submissions
+            lostItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const itemName = document.getElementById('lostItemName').value;
+                const category = document.getElementById('lostCategory').value;
+                const location = document.getElementById('lostLocation').value;
+                const date = document.getElementById('lostDate').value;
+                const description = document.getElementById('lostDescription').value;
+                const contact = document.getElementById('lostContact').value;
+                const identifying = document.getElementById('lostIdentifying').value;
+                
+                // Create new item object
+                const newItem = {
+                    id: items.length + 1,
+                    type: 'lost',
+                    name: itemName,
+                    category: category,
+                    description: description,
+                    location: location,
+                    date: date,
+                    contact: contact,
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', // Default image
+                    identifying: identifying,
+                    status: 'active',
+                    reportedBy: 'Current User',
+                    reportedDate: new Date().toISOString().split('T')[0]
+                };
+                
+                // Add to items array
+                items.unshift(newItem);
+                
+                // Update UI
+                renderItems(items);
+                updateStats();
+                
+                // Show success message
+                showNotification(`Lost item "${itemName}" reported successfully!`, 'success');
+                
+                // Close modal and reset form
+                lostItemModal.style.display = 'none';
+                lostItemForm.reset();
+                document.getElementById('lostDate').value = new Date().toISOString().split('T')[0];
+                lostImagePreview.style.display = 'none';
+            });
+            
+            foundItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const itemName = document.getElementById('foundItemName').value;
+                const category = document.getElementById('foundCategory').value;
+                const location = document.getElementById('foundLocation').value;
+                const date = document.getElementById('foundDate').value;
+                const description = document.getElementById('foundDescription').value;
+                const contact = document.getElementById('foundContact').value;
+                const storage = document.getElementById('foundStorage').value;
+                
+                // Create new item object
+                const newItem = {
+                    id: items.length + 1,
+                    type: 'found',
+                    name: itemName,
+                    category: category,
+                    description: description,
+                    location: location,
+                    date: date,
+                    contact: contact,
+                    image: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80', // Default image
+                    identifying: `Stored at: ${storage}`,
+                    status: 'active',
+                    reportedBy: 'Current User',
+                    reportedDate: new Date().toISOString().split('T')[0]
+                };
+                
+                // Add to items array
+                items.unshift(newItem);
+                
+                // Run smart matching algorithm
+                runSmartMatching();
+                
+                // Update UI
+                renderItems(items);
+                updateStats();
+                renderSmartMatches();
+                
+                // Show success message
+                showNotification(`Found item "${itemName}" reported successfully! Smart matching in progress.`, 'success');
+                
+                // Close modal and reset form
+                foundItemModal.style.display = 'none';
+                foundItemForm.reset();
+                document.getElementById('foundDate').value = new Date().toISOString().split('T')[0];
+                foundImagePreview.style.display = 'none';
+            });
+            
+            // Image upload handling
+            lostImageUpload.addEventListener('click', () => lostImage.click());
+            lostImage.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        lostImagePreview.src = e.target.result;
+                        lostImagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            foundImageUpload.addEventListener('click', () => foundImage.click());
+            foundImage.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        foundImagePreview.src = e.target.result;
+                        foundImagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Filter event listeners
+            categoryFilter.addEventListener('change', filterItems);
+            locationFilter.addEventListener('change', filterItems);
+            dateFilter.addEventListener('change', filterItems);
+            
+            // Filter buttons
+            filterLostBtn.addEventListener('click', () => {
+                const lostItems = items.filter(item => item.type === 'lost');
+                renderItems(lostItems);
+                showNotification('Showing only lost items', 'info');
+            });
+            
+            filterFoundBtn.addEventListener('click', () => {
+                const foundItems = items.filter(item => item.type === 'found');
+                renderItems(foundItems);
+                showNotification('Showing only found items', 'info');
+            });
+            
+            // Refresh matches button
+            refreshMatchesBtn.addEventListener('click', () => {
+                runSmartMatching();
+                renderSmartMatches();
+                showNotification('Smart matches refreshed!', 'success');
+            });
+            
+            // Quick search button
+            document.getElementById('quickSearchBtn').addEventListener('click', () => {
+                const searchTerm = prompt('Enter item name or description to search:');
+                if (searchTerm) {
+                    const searchResults = items.filter(item => 
+                        item.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                        item.description.toLowerCase().includes(searchTerm.toLowerCase())
+                    );
+                    
+                    if (searchResults.length > 0) {
+                        renderItems(searchResults);
+                        showNotification(`Found ${searchResults.length} items matching "${searchTerm}"`, 'success');
+                    } else {
+                        showNotification(`No items found matching "${searchTerm}"`, 'error');
+                    }
+                }
+            });
+            
+            // View matches button
+            document.getElementById('viewMatchesBtn').addEventListener('click', () => {
+                // Scroll to smart matches section
+                document.querySelector('.sidebar-section').scrollIntoView({ behavior: 'smooth' });
+                showNotification('Viewing smart matches', 'info');
+            });
+        }
+
+        // Smart matching algorithm
+        function runSmartMatching() {
+            // Clear existing matches
+            smartMatches.length = 0;
+            
+            // Get lost and found items
+            const lostItems = items.filter(item => item.type === 'lost' && item.status === 'active');
+            const foundItems = items.filter(item => item.type === 'found' && item.status === 'active');
+            
+            // Simple matching algorithm (in a real app, this would be more sophisticated)
+            lostItems.forEach(lostItem => {
+                foundItems.forEach(foundItem => {
+                    let matchScore = 0;
+                    let reasons = [];
+                    
+                    // Category match (30 points)
+                    if (lostItem.category === foundItem.category) {
+                        matchScore += 30;
+                        reasons.push('Same category');
+                    }
+                    
+                    // Location match (25 points)
+                    if (lostItem.location === foundItem.location) {
+                        matchScore += 25;
+                        reasons.push('Same location');
+                    }
+                    
+                    // Date proximity (20 points)
+                    const lostDate = new Date(lostItem.date);
+                    const foundDate = new Date(foundItem.date);
+                    const timeDiff = Math.abs(foundDate - lostDate);
+                    const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                    
+                    if (dayDiff <= 3) {
+                        matchScore += 20;
+                        reasons.push('Found within 3 days of loss');
+                    } else if (dayDiff <= 7) {
+                        matchScore += 10;
+                        reasons.push('Found within a week of loss');
+                    }
+                    
+                    // Description keyword matching (25 points)
+                    const lostWords = lostItem.description.toLowerCase().split(/\W+/);
+                    const foundWords = foundItem.description.toLowerCase().split(/\W+/);
+                    const commonWords = lostWords.filter(word => 
+                        word.length > 3 && foundWords.includes(word)
+                    );
+                    
+                    if (commonWords.length > 0) {
+                        matchScore += Math.min(25, commonWords.length * 5);
+                        reasons.push(`Keyword match: ${commonWords.slice(0, 3).join(', ')}`);
+                    }
+                    
+                    // If match score is high enough, add to matches
+                    if (matchScore >= 60) {
+                        smartMatches.push({
+                            id: smartMatches.length + 1,
+                            lostItemId: lostItem.id,
+                            foundItemId: foundItem.id,
+                            matchPercentage: Math.min(99, matchScore),
+                            reason: reasons.join(', ')
+                        });
+                    }
+                });
+            });
+            
+            // Update match count
+            matchCount.textContent = smartMatches.length;
+        }
+    </script>
+</body>
+</html>
